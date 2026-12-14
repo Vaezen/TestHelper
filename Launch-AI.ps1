@@ -1,7 +1,8 @@
+# cspell:words Ollama BSTR
 # Launch a separate PoB AI Edition session. No administrator privileges needed.
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
-$exe = Join-Path $root 'runtime\Path of Building.exe'
+$exe = Join-Path $root 'runtime\Path{space}of{space}Building.exe'
 if (-not (Test-Path -LiteralPath $exe)) { throw 'PoB runtime missing. Extract the complete GitHub branch ZIP first.' }
 $python = Get-Command py -ErrorAction SilentlyContinue
 $pythonArgs = @('-3')
