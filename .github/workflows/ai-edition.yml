@@ -1,0 +1,44 @@
+name: AI Edition checks
+on:
+  push:
+    branches: [ai-edition]
+  pull_request:
+    branches: [dev]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backend-and-lua:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s ai_backend -p 'test_*.py'
+      - run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - run: luac5.1 -p src/Classes/AIAssistantTab.lua src/Modules/AIActions.lua src/Modules/Build.lua
+  windows-source-package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check launcher and runtime
+        shell: pwsh
+        run: |
+          $tokens = $null; $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PWD 'Launch-AI.ps1'), [ref]$tokens, [ref]$errors) | Out-Null
+          if ($errors.Count) { throw ($errors | Out-String) }
+          if (-not (Test-Path 'runtime/Path of Building.exe')) { throw 'Runtime missing' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PoB-AI-Edition-Windows-source
+          path: |
+            src/
+            runtime/
+            ai_backend/
+            manifest.xml
+            Launch-AI.cmd
+            Launch-AI.ps1
+            AI-EDITION.md
+            LICENSE*
+          if-no-files-found: error
