@@ -19,7 +19,7 @@ def wait_for(path, process):
 with tempfile.TemporaryDirectory() as temp:
     folder = Path(temp)
     env = dict(os.environ, POB_AI_OFFLINE="1")
-    exe = Path("dist/PoB AI Edition.exe").resolve()
+    exe = Path("dist/PoB AI Edition/PoB AI Edition.exe").resolve()
     process = subprocess.Popen([str(exe), "--backend", str(folder)], env=env)
     try:
         wait_for(folder / "ready", process)
