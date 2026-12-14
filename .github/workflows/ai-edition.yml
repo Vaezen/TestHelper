@@ -34,7 +34,7 @@ jobs:
       - name: Build standalone launcher and backend
         shell: pwsh
         run: |
-          python -m PyInstaller --noconfirm --clean --onefile --windowed --name "PoB AI Edition" ai_backend/launcher.py
+          python -m PyInstaller --noconfirm --clean --onedir --windowed --name "PoB AI Edition" ai_backend/launcher.py
           if ($LASTEXITCODE) { throw "Executable build failed" }
       - name: Test packaged backend
         run: python ai_backend/smoke_exe.py
@@ -43,7 +43,8 @@ jobs:
         run: |
           if (-not (Test-Path -LiteralPath 'runtime/Path{space}of{space}Building.exe')) { throw 'Runtime missing' }
           New-Item -ItemType Directory -Path package | Out-Null
-          Copy-Item -LiteralPath 'dist/PoB AI Edition.exe','AI-VERSION.txt','AI-EDITION.md','LICENSE.md','manifest.xml' -Destination package
+          Copy-Item -Path 'dist/PoB AI Edition/*' -Destination package -Recurse
+          Copy-Item -LiteralPath 'AI-VERSION.txt','AI-EDITION.md','LICENSE.md','manifest.xml' -Destination package
           Copy-Item -LiteralPath 'src','runtime' -Destination package -Recurse
           python -c "import shutil; shutil.make_archive('PoB-AI-Edition-Windows','zip','package')"
           if ($LASTEXITCODE) { throw 'ZIP failed' }
