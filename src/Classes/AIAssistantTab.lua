@@ -33,6 +33,14 @@ function AI:AIAssistantTab(build)
 	self.mode="Advisor"
 	self.status="Start with the AI Edition launcher to connect the backend."
 	self.controls.heading=new("LabelControl"):LabelControl({"TOPLEFT",self,"TOPLEFT"},{12,10,0,20},"^xD5B47C AI BUILD ARCHITECT")
+	self.controls.updateAI=new("ButtonControl"):ButtonControl({"TOPRIGHT",self,"TOPRIGHT"},{-12,10,122,24},"Update AI",function()
+		local ok,err=pcall(function()
+			if not read(self.folder.."/update-request") then write(self.folder.."/update-request","check") end
+		end)
+		if not ok then self:SetReply("Update request failed: "..tostring(err)) end
+	end)
+	self.controls.updateAI.enabled=function() return self.folder and os.getenv("POB_AI_VERSION") and not self.pending end
+	self.controls.updateAI.tooltipText="Check GitHub for AI Edition releases. Saved builds and settings are preserved."
 	self.controls.mode=new("DropDownControl"):DropDownControl({"TOPLEFT",self,"TOPLEFT"},{12,42,140,22},modes,function(index)
 		self.mode=modes[index]
 		self.plan=nil
@@ -66,7 +74,7 @@ function AI:AIAssistantTab(build)
 	self.controls.result.width=function() return math.max(100,self.width-24) end
 	self.controls.result.height=function() return math.max(80,self.height-242) end
 	if restoredMessage then build.viewMode="AI" end
-	self:SetReply(restoredMessage or "Welcome to AI Edition.\n\nStart the backend using Launch-AI.ps1. /status reads the live build without an API key. Select Editor and try /level 90 to test the preview/apply/undo workflow.\n\nFor an entire new character, start an empty PoB build, select Architect and describe the gem, class, content, budget and defense goals. Review the plan before applying. Changes are not saved automatically.")
+	self:SetReply(restoredMessage or "Welcome to AI Edition.\n\nStart the backend using PoB AI Edition.exe. /status reads the live build without an API key. Select Editor and try /level 90 to test the preview/apply/undo workflow.\n\nFor an entire new character, start an empty PoB build, select Architect and describe the gem, class, content, budget and defense goals. Review the plan before applying. Changes are not saved automatically.")
 	restoredMessage=nil
 	return self
 end
@@ -79,7 +87,7 @@ function AI:Ready()
 	return stamp and math.abs(os.time()-stamp)<15
 end
 function AI:Send()
-	assert(self:Ready(),"Backend not ready. Launch using Launch-AI.ps1.")
+	assert(self:Ready(),"Backend not ready. Launch using PoB AI Edition.exe.")
 	assert(not read(self.folder.."/request"),"Backend has a queued request")
 	assert(not self.build.buildFlag,"PoB is recalculating; try again")
 	local prompt=self.controls.prompt.buf
