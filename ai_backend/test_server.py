@@ -6,7 +6,7 @@ import server
 
 class BridgeTests(unittest.TestCase):
     def test_unicode_roundtrip(self):
-        value = "Infernal Blow\næøå\t"
+        value = "Infernal Blow\n\u00e6\u00f8\u00e5\t"
         self.assertEqual(server.dec(server.enc(value)), value)
 
     def test_parse(self):
