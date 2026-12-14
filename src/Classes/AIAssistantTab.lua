@@ -65,6 +65,7 @@ function AI:AIAssistantTab(build)
 	self.controls.result=new("EditControl"):EditControl({"TOPLEFT",self,"TOPLEFT"},{12,230,0,0},"",nil,"^%C\t\n",nil,nil,16,true)
 	self.controls.result.width=function() return math.max(100,self.width-24) end
 	self.controls.result.height=function() return math.max(80,self.height-242) end
+	if restoredMessage then build.viewMode="AI" end
 	self:SetReply(restoredMessage or "Welcome to AI Edition.\n\nStart the backend using Launch-AI.ps1. /status reads the live build without an API key. Select Editor and try /level 90 to test the preview/apply/undo workflow.\n\nFor an entire new character, start an empty PoB build, select Architect and describe the gem, class, content, budget and defense goals. Review the plan before applying. Changes are not saved automatically.")
 	restoredMessage=nil
 	return self
@@ -104,7 +105,7 @@ function AI:Poll()
 	local raw=read(self.folder.."/response")
 	if raw then
 		local lines={}
-		for line in (raw.."\n"):gmatch("([^\n]*)\n") do table.insert(lines,line:gsub("\r$","")) end
+		for line in (raw.."\n"):gmatch("([^\n]*)\n") do table.insert(lines,(line:gsub("\r$",""))) end
 		if lines[1]==self.pending.id then
 			os.remove(self.folder.."/response")
 			local request=self.pending
