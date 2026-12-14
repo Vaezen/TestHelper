@@ -1,3 +1,4 @@
+<!-- cspell:words Ollama -->
 # Path of Building AI Edition — 0.1 development preview
 
 PoE 1 only. This fork adds a native AI Assistant tab backed by a separate local Python process. The original Path of Building calculation engine remains in charge of statistics. The normal PoB installation is not changed. No API keys are stored by the project.
