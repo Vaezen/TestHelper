@@ -389,6 +389,10 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 		self.viewMode = "COMPARE"
 	end)
 	self.controls.modeCompare.locked = function() return self.viewMode == "COMPARE" end
+	self.controls.modeAI = new("ButtonControl"):ButtonControl({"LEFT",self.controls.modeCompare,"RIGHT"}, {4, 0, 148, 20}, "^xD5B47C AI Assistant", function()
+		self.viewMode = "AI"
+	end)
+	self.controls.modeAI.locked = function() return self.viewMode == "AI" end
 	-- Skills
 	self.controls.mainSkillLabel = new("LabelControl"):LabelControl({"TOPLEFT",self.anchorSideBar,"TOPLEFT"}, {0, 80, 300, 16}, "^7Main Skill:")
 	self.controls.mainSocketGroup = new("DropDownControl"):DropDownControl({"TOPLEFT",self.controls.mainSkillLabel,"BOTTOMLEFT"}, {0, 2, 300, 18}, nil, function(index, value)
@@ -535,6 +539,7 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 	-- ensure that we don't refer to outdated calc tab sections
 	self.breakdownIndex = nil
 	self.compareTab = new("CompareTab"):CompareTab(self)
+	self.aiTab = new("AIAssistantTab"):AIAssistantTab(self)
 	-- Used for pined calcs panes
 	self.overlayPanes = { }
 
@@ -1117,7 +1122,7 @@ function buildMode:CanExit(mode)
 end
 
 function buildMode:Shutdown()
-	if launch.devMode and (not main.disableDevAutoSave) and self.targetVersion and not self.abortSave then
+	if launch.devMode and not launch.aiEdition and (not main.disableDevAutoSave) and self.targetVersion and not self.abortSave then
 		if self.dbFileName then
 			self:SaveDBFile()
 		elseif self.unsaved then
@@ -1185,7 +1190,7 @@ end
 function buildMode:Save(xml)
 	xml.attrib = {
 		targetVersion = self.targetVersion,
-		viewMode = self.viewMode,
+		viewMode = self.viewMode == "AI" and "TREE" or self.viewMode,
 		level = tostring(self.characterLevel),
 		className = self.spec.curClassName,
 		ascendClassName = self.spec.curAscendClassName,
@@ -1483,6 +1488,8 @@ function buildMode:OnFrame(inputEvents)
 		self.calcsTab:Draw(tabViewPort, inputEvents)
 	elseif self.viewMode == "COMPARE" then
 		self.compareTab:Draw(tabViewPort, inputEvents)
+	elseif self.viewMode == "AI" then
+		self.aiTab:Draw(tabViewPort, inputEvents)
 	end
 
 	-- Draw overlay panes on top of all tab content (last = topmost)
