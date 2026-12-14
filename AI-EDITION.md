@@ -1,17 +1,23 @@
 <!-- cspell:words Ollama -->
-# Path of Building AI Edition — 0.1 development preview
+# Path of Building AI Edition — Windows development preview
 
 PoE 1 only. This fork adds a native AI Assistant tab backed by a separate local Python process. The original Path of Building calculation engine remains in charge of statistics. The normal PoB installation is not changed. No API keys are stored by the project.
 
 ## Start on Windows
 
-1. Download the complete ZIP of the **ai-edition** branch (Code > Download ZIP). Extract to a separate folder. Do not extract over your existing PoB installation.
-2. Install Python 3.10+ if needed, including the Python launcher. No pip packages are required.
-3. Double-click **Launch-AI.cmd** at the root of the extracted folder.
-4. Choose OpenAI (a separate API key and usage billing are required), a running local Ollama installation with an installed model, or offline smoke-test mode.
-5. Open the **AI Assistant** tab in PoB. Select Advisor, Editor or Architect. Type a request and press Send.
+1. Download **PoB-AI-Edition-Windows.zip** from [GitHub Releases](https://github.com/Vaezen/TestHelper/releases/latest), not the automatic source code ZIP.
+2. Extract the complete archive into its own folder.
+3. Double-click **PoB AI Edition.exe**. Python, Git and Visual Studio Code are not required. Keep its bundled files together.
+4. Select Offline test, OpenAI API (separate API key and billing), or Local Ollama (requires a running local model). Provider and model preferences are saved, but the API key is not stored.
+5. Launch PoB and open the AI Assistant tab.
 
-The launcher starts a private file-based bridge, runs the original PoB runtime from the checkout, and removes the bridge when PoB exits. Cloud mode sends the selected prompt, current build summary, statistics, configuration and requested catalog search results to the provider; local mode sends them to Ollama on localhost. The original PoB installation and its user data are not used by this checkout. AI Edition disables PoB development auto-save and normal automatic updates. Keep your own copies of important builds.
+## Saved builds and updates
+
+Your default build directory is `%LOCALAPPDATA%\PoB AI Edition\UserData\Builds`. The same UserData directory holds PoB settings and AI provider preferences. Neither ordinary app upgrades nor the update installer replaces this directory. If you previously saved builds using the source preview, copy the XML build files from its `src\Builds` directory into the new Builds directory without overwriting existing files. If you configured a custom build save path, that setting remains in PoB settings.
+
+Press **Update AI** in the AI tab or startup window to check the latest published GitHub release. If newer, confirm downloading it. The launcher verifies the release checksum, extracts a separate version directory and asks you to save your work and close PoB normally. After exit it opens the new version. Previous installed versions remain on disk. Do not delete UserData to uninstall a particular version. Keep your own backup of important builds.
+
+The original PoB installation is not modified. The AI edition disables upstream automatic updates and development auto-save. Cloud mode sends selected build context and prompts to the selected provider; offline test makes no AI requests.
 
 ## First smoke test (no account/key)
 
