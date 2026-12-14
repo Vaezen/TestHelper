@@ -6,7 +6,7 @@
 --
 
 local startTime = GetTime()
-APP_NAME = "Path of Building"
+APP_NAME = "Path of Building AI Edition"
 
 SetWindowTitle(APP_NAME)
 ConExecute("set vid_mode 8")
@@ -29,7 +29,8 @@ function GetVirtualScreenSize()
 end
 
 function launch:OnInit()
-	self.devMode = false
+	self.devMode = true
+	self.aiEdition = true
 	self.installedMode = false
 	self.versionNumber = "?"
 	self.versionBranch = "?"
