@@ -95,13 +95,15 @@ def validate_plan(value, mode):
     return value["reply"][:30000], actions
 
 def call_model(messages):
+    if os.environ.get("POB_AI_OFFLINE") == "1":
+        raise ValueError("Offline mode supports /status and /level NUMBER only; restart with a provider for AI chat")
     url = os.environ.get("POB_AI_URL", "https://api.openai.com/v1/chat/completions")
     model = os.environ.get("POB_AI_MODEL", "gpt-4.1-mini")
     key = os.environ.get("POB_AI_API_KEY") or os.environ.get("OPENAI_API_KEY")
     if not key and not url.startswith(("http://127.0.0.1:", "http://localhost:")):
         raise ValueError("Set POB_AI_API_KEY or OPENAI_API_KEY in the launcher terminal")
     headers = {"Content-Type": "application/json"}
-    if key:
+    if key and not url.startswith(("http://127.0.0.1:", "http://localhost:")):
         headers["Authorization"] = "Bearer " + key
     payload = json.dumps({"model": model, "messages": messages}).encode()
     request = urllib.request.Request(url, data=payload, headers=headers)
