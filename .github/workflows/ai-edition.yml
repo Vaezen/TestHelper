@@ -28,7 +28,7 @@ jobs:
           $tokens = $null; $errors = $null
           [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PWD 'Launch-AI.ps1'), [ref]$tokens, [ref]$errors) | Out-Null
           if ($errors.Count) { throw ($errors | Out-String) }
-          if (-not (Test-Path 'runtime/Path of Building.exe')) { throw 'Runtime missing' }
+          if (-not (Test-Path 'runtime/Path{space}of{space}Building.exe')) { throw 'Runtime missing' }
       - uses: actions/upload-artifact@v4
         with:
           name: PoB-AI-Edition-Windows-source
